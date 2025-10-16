@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .btn-primary { @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .btn-secondary { @apply bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .btn-outline { @apply border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200; }
+        .card { @apply bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden; }
+        .input-field { @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">T</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">TravelBooking</span>
+                </div>
+                <div class="flex items-center space-x-4" id="nav-buttons">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#packages" class="text-gray-700 hover:text-blue-600 transition-colors">Packages</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                    <button onclick="showLogin()" class="text-gray-700 hover:text-blue-600 transition-colors" id="login-btn">Login</button>
+                    <button onclick="showRegister()" class="btn-primary" id="register-btn">Sign Up</button>
+                </div>
+                <div class="flex items-center space-x-4 hidden" id="user-menu">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#packages" class="text-gray-700 hover:text-blue-600 transition-colors">Packages</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                    <span class="text-gray-700" id="user-name">Welcome, User!</span>
+                    <button onclick="logout()" class="btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="relative bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Your Dream Vacation
+                    <span class="block text-green-400">Awaits</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                    Discover amazing destinations, book unforgettable experiences, and create memories that last a lifetime.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#packages" class="btn-secondary text-lg px-8 py-4">
+                        Explore Packages →
+                    </a>
+                    <button onclick="showRegister()" class="btn-outline text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-blue-600">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-50 rounded-2xl p-8 shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Find Your Perfect Trip</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                        <select id="searchDestination" class="input-field">
+                            <option value="">All Destinations</option>
+                            <option value="bali">Bali, Indonesia</option>
+                            <option value="europe">Europe</option>
+                            <option value="thailand">Thailand</option>
+                            <option value="maldives">Maldives</option>
+                            <option value="japan">Japan</option>
+                            <option value="costa-rica">Costa Rica</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Duration</label>
+                        <select id="searchDuration" class="input-field">
+                            <option value="">Any Duration</option>
+                            <option value="5">5 days</option>
+                            <option value="7">7 days</option>
+                            <option value="8">8 days</option>
+                            <option value="9">9 days</option>
+                            <option value="10">10 days</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                        <select id="searchCategory" class="input-field">
+                            <option value="">All Categories</option>
+                            <option value="luxury">Luxury</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="adventure">Adventure</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="searchPackages()" class="w-full btn-primary">Search Packages</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Why Choose TravelBooking?
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We provide exceptional travel experiences with unmatched service and support.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🛡️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Secure Booking</h3>
+                    <p class="text-gray-600">Your data and payments are protected with bank-level security.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🏆</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Best Prices</h3>
+                    <p class="text-gray-600">We guarantee the best prices for all our travel packages.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Our dedicated team is here to help you anytime, anywhere.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⭐</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Curated Experiences</h3>
+                    <p class="text-gray-600">Hand-picked destinations and activities for unforgettable memories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    What Our Travelers Say
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Don't just take our word for it. Here's what our satisfied customers have to say about their experiences.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="Sarah Johnson" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Sarah Johnson</h4>
+                            <div class="flex text-yellow-500">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        "The Bali Paradise Getaway exceeded all my expectations. The private villa was stunning, and the daily spa treatments were pure bliss. The volcano trek was unforgettable!"
+                    </p>
+                    <span class="text-sm text-gray-500">Bali Paradise Getaway</span>
+                </div>
+                
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Michael Chen" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Michael Chen</h4>
+                            <div class="flex text-yellow-500">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        "The European Adventure was perfectly planned. The high-speed trains, skip-the-line museum passes, and professional guides made everything seamless."
+                    </p>
+                    <span class="text-sm text-gray-500">European Adventure</span>
+                </div>
+                
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Emily Rodriguez" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Emily Rodriguez</h4>
+                            <div class="flex text-yellow-500">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        "The Maldives Luxury Retreat was absolutely magical. The overwater villa, personal butler service, and gourmet dining made it the trip of a lifetime."
+                    </p>
+                    <span class="text-sm text-gray-500">Maldives Luxury Retreat</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                        About TravelBooking
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        We are passionate travel experts dedicated to creating unforgettable experiences. With over 10 years of experience in the travel industry, we've helped thousands of travelers discover the world's most amazing destinations.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Our carefully curated packages combine luxury accommodations, authentic experiences, and expert local guides to ensure every trip is extraordinary.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">10K+</div>
+                            <div class="text-gray-600">Happy Travelers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+                            <div class="text-gray-600">Destinations</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">15+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">4.8</div>
+                            <div class="text-gray-600">Average Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=600&fit=crop" alt="About TravelBooking" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Featured Travel Packages
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover our most popular destinations and create memories that will last a lifetime.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="packages-grid">
+                <!-- Packages will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Get In Touch
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Have questions about our packages? Need help planning your trip? We're here to help!
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 text-xl">📧</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Email</h4>
+                                <p class="text-gray-600">info@travelbooking.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 text-xl">📞</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Phone</h4>
+                                <p class="text-gray-600">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 text-xl">📍</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Address</h4>
+                                <p class="text-gray-600">123 Travel Street, Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-blue-600 text-xl">🕒</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Business Hours</h4>
+                                <p class="text-gray-600">Mon - Fri: 9:00 AM - 6:00 PM<br>Sat - Sun: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Send us a Message</h3>
+                    <form onsubmit="handleContact(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" required class="input-field" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" required class="input-field" placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="input-field" placeholder="Enter your email">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <select required class="input-field">
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="booking">Booking Support</option>
+                                <option value="custom">Custom Package</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea required class="input-field" rows="4" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">T</span>
+                        </div>
+                        <span class="text-xl font-bold">TravelBooking</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Your trusted partner for unforgettable travel experiences around the world.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📺</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#packages" class="text-gray-400 hover:text-white transition-colors">Packages</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Destinations</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bali, Indonesia</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Europe</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Thailand</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Maldives</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Japan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Costa Rica</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Booking Support</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Travel Insurance</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 TravelBooking. All rights reserved.
+                    </p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Sign In</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" required class="input-field" placeholder="Enter your email">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" required class="input-field" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="w-full btn-primary">Sign In</button>
+            </form>
+            <button onclick="hideLogin()" class="mt-4 text-gray-600 hover:text-gray-800">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" required class="input-field" placeholder="Enter your full name">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" required class="input-field" placeholder="Enter your email">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" required class="input-field" placeholder="Create a password">
+                </div>
+                <button type="submit" class="w-full btn-primary">Create Account</button>
+            </form>
+            <button onclick="hideRegister()" class="mt-4 text-gray-600 hover:text-gray-800">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Package Details Modal -->
+    <div id="packageDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div id="package-details-content">
+                <!-- Package details will be loaded here -->
+            </div>
+            <div class="flex justify-end mt-6">
+                <button onclick="hidePackageDetails()" class="btn-outline mr-4">Close</button>
+                <button onclick="bookFromDetails()" class="btn-primary">Book This Package</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Complete Your Booking</h2>
+            <div id="booking-package-info" class="mb-6 p-4 bg-gray-50 rounded-lg">
+                <!-- Package info will be loaded here -->
+            </div>
+            <form onsubmit="handleBooking(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                        <input type="text" required class="input-field" placeholder="Enter first name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                        <input type="text" required class="input-field" placeholder="Enter last name">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="input-field" placeholder="Enter email address">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" required class="input-field" placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Travel Date</label>
+                        <input type="date" required class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of Travelers</label>
+                        <select required class="input-field">
+                            <option value="">Select travelers</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5+ People</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Special Requirements</label>
+                    <textarea class="input-field" rows="3" placeholder="Any special dietary requirements, accessibility needs, or other requests?"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" value="credit" class="mr-2" required>
+                            <span>Credit/Debit Card</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" value="upi" class="mr-2" required>
+                            <span>UPI Payment</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="payment" value="netbanking" class="mr-2" required>
+                            <span>Net Banking</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-lg font-semibold text-gray-900">Total Amount:</span>
+                        <span id="booking-total" class="text-2xl font-bold text-blue-600 ml-2">₹0</span>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 btn-primary">Confirm Booking</button>
+                    <button type="button" onclick="hideBooking()" class="flex-1 btn-outline">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // User authentication state
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // Sample travel packages data
+        const packages = [
+            {
+                id: 1,
+                title: "Bali Paradise Getaway",
+                destination: "Bali, Indonesia",
+                duration: 7,
+                price: 207500,
+                image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=800&h=600&fit=crop",
+                rating: 4.8,
+                reviews: 124,
+                description: "Experience the beauty of Bali with our 7-day luxury package including private villas, spa treatments, and guided tours.",
+                features: ["Private Villa", "Airport Transfer", "Spa Treatments", "Guided Tours", "All Meals Included"],
+                category: "luxury",
+                inclusions: {
+                    accommodation: "7 nights in luxury private villa with pool",
+                    meals: "All meals included (breakfast, lunch, dinner)",
+                    transfers: "Airport pickup and drop-off",
+                    activities: "Temple tours, rice terrace visits, volcano trekking, beach activities",
+                    spa: "Daily spa treatments and wellness sessions",
+                    guide: "Professional English-speaking guide",
+                    transport: "Private car with driver for all excursions"
+                },
+                itinerary: [
+                    "Day 1: Arrival in Bali, airport transfer to villa, welcome dinner",
+                    "Day 2: Ubud rice terraces tour, traditional market visit, spa treatment",
+                    "Day 3: Temple tour (Besakih, Uluwatu), sunset dinner at Jimbaran",
+                    "Day 4: Mount Batur sunrise trek, hot springs, cultural village visit",
+                    "Day 5: Beach day at Nusa Dua, water sports, sunset cocktails",
+                    "Day 6: Art village tour, cooking class, traditional dance show",
+                    "Day 7: Free time, spa treatment, departure transfer"
+                ],
+                highlights: ["Private villa with infinity pool", "Daily spa treatments", "Volcano sunrise trek", "Traditional cooking class", "Cultural performances"]
+            },
+            {
+                id: 2,
+                title: "European Adventure",
+                destination: "Europe",
+                duration: 10,
+                price: 157500,
+                image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=600&fit=crop",
+                rating: 4.6,
+                reviews: 89,
+                description: "Explore the best of Europe with visits to Paris, Rome, and Barcelona. Perfect for culture enthusiasts.",
+                features: ["Multi-City Tour", "Museum Passes", "Local Guide", "Breakfast Included", "Train Pass"],
+                category: "cultural",
+                inclusions: {
+                    accommodation: "9 nights in 4-star hotels (3 nights each city)",
+                    meals: "Daily breakfast, 3 welcome dinners",
+                    transfers: "Airport transfers and inter-city train tickets",
+                    activities: "Guided city tours, museum entries, cultural experiences",
+                    transport: "High-speed train between cities, local transport passes",
+                    guide: "Professional multilingual guides in each city",
+                    extras: "Skip-the-line museum passes, city maps, travel insurance"
+                },
+                itinerary: [
+                    "Day 1-3: Paris - Eiffel Tower, Louvre Museum, Notre Dame, Seine cruise",
+                    "Day 4: Travel to Rome by high-speed train",
+                    "Day 5-7: Rome - Colosseum, Vatican City, Trevi Fountain, Roman Forum",
+                    "Day 8: Travel to Barcelona by high-speed train",
+                    "Day 9-10: Barcelona - Sagrada Familia, Park Güell, Gothic Quarter, flamenco show"
+                ],
+                highlights: ["Skip-the-line museum access", "High-speed train travel", "Professional city guides", "Cultural performances", "Historic landmarks"]
+            },
+            {
+                id: 3,
+                title: "Thailand Adventure",
+                destination: "Thailand",
+                duration: 8,
+                price: 107500,
+                image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&h=600&fit=crop",
+                rating: 4.7,
+                reviews: 156,
+                description: "Thrilling adventure through Thailand with jungle trekking, elephant encounters, and island hopping.",
+                features: ["Jungle Trekking", "Elephant Sanctuary", "Island Hopping", "Local Experiences", "Adventure Activities"],
+                category: "adventure",
+                inclusions: {
+                    accommodation: "7 nights in eco-lodges and beach resorts",
+                    meals: "All meals included (local Thai cuisine)",
+                    transfers: "Airport transfers and domestic flights",
+                    activities: "Jungle trekking, elephant sanctuary visit, island hopping, snorkeling",
+                    transport: "Private boat transfers, domestic flights, local transport",
+                    guide: "Professional adventure guide and local experts",
+                    equipment: "Trekking gear, snorkeling equipment, safety gear"
+                },
+                itinerary: [
+                    "Day 1: Arrival in Bangkok, city tour, street food experience",
+                    "Day 2: Travel to Chiang Mai, elephant sanctuary visit",
+                    "Day 3: Jungle trekking, hill tribe village visit, overnight in jungle camp",
+                    "Day 4: Return to Chiang Mai, cooking class, night market",
+                    "Day 5: Fly to Phuket, beach time, sunset dinner",
+                    "Day 6: Island hopping tour, snorkeling, beach activities",
+                    "Day 7: Phi Phi Islands day trip, kayaking, beach relaxation",
+                    "Day 8: Free time, departure transfer"
+                ],
+                highlights: ["Elephant sanctuary experience", "Jungle trekking adventure", "Island hopping", "Thai cooking class", "Snorkeling in crystal waters"]
+            },
+            {
+                id: 4,
+                title: "Maldives Luxury Retreat",
+                destination: "Maldives",
+                duration: 5,
+                price: 331500,
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop",
+                rating: 4.9,
+                reviews: 67,
+                description: "Ultimate luxury experience in the Maldives with overwater bungalows and world-class diving.",
+                features: ["Overwater Bungalow", "Private Beach", "Diving Equipment", "Spa Services", "Private Chef"],
+                category: "luxury",
+                inclusions: {
+                    accommodation: "4 nights in overwater villa with private pool",
+                    meals: "All-inclusive gourmet dining and premium beverages",
+                    transfers: "Seaplane transfers and speedboat transfers",
+                    activities: "Diving, snorkeling, spa treatments, water sports",
+                    transport: "Private seaplane, speedboat, golf cart transfers",
+                    guide: "Personal butler and diving instructor",
+                    extras: "Diving equipment, spa credits, sunset cruises, private dining"
+                },
+                itinerary: [
+                    "Day 1: Seaplane arrival, villa check-in, welcome spa treatment",
+                    "Day 2: Morning diving, private beach lunch, sunset cruise",
+                    "Day 3: Snorkeling tour, spa day, private dinner on beach",
+                    "Day 4: Water sports, island hopping, traditional Maldivian dinner",
+                    "Day 5: Final spa treatment, departure transfer"
+                ],
+                highlights: ["Overwater villa with private pool", "World-class diving", "Private beach access", "Luxury spa treatments", "Gourmet dining experiences"]
+            },
+            {
+                id: 5,
+                title: "Japan Cultural Journey",
+                destination: "Japan",
+                duration: 9,
+                price: 182500,
+                image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&h=600&fit=crop",
+                rating: 4.8,
+                reviews: 203,
+                description: "Immerse yourself in Japanese culture with temple visits, traditional experiences, and modern city exploration.",
+                features: ["Temple Tours", "Traditional Tea Ceremony", "Bullet Train Pass", "Local Guide", "Cultural Experiences"],
+                category: "cultural",
+                inclusions: {
+                    accommodation: "8 nights in traditional ryokan and modern hotels",
+                    meals: "Daily breakfast, 3 traditional kaiseki dinners",
+                    transfers: "Airport transfers and JR Pass for unlimited train travel",
+                    activities: "Temple tours, tea ceremony, cultural workshops",
+                    transport: "JR Pass, local transport, bullet train rides",
+                    guide: "Professional cultural guide and local experts",
+                    extras: "Traditional kimono rental, cultural performance tickets"
+                },
+                itinerary: [
+                    "Day 1: Arrival in Tokyo, city orientation, traditional dinner",
+                    "Day 2: Tokyo - Senso-ji Temple, Asakusa, traditional tea ceremony",
+                    "Day 3: Bullet train to Kyoto, Fushimi Inari Shrine, Gion district",
+                    "Day 4: Kyoto - Kinkaku-ji Temple, traditional craft workshop",
+                    "Day 5: Nara day trip - Todai-ji Temple, deer park, traditional lunch",
+                    "Day 6: Kyoto - Arashiyama bamboo grove, traditional ryokan stay",
+                    "Day 7: Bullet train to Hiroshima, Peace Memorial Park",
+                    "Day 8: Miyajima Island, Itsukushima Shrine, return to Tokyo",
+                    "Day 9: Free time in Tokyo, departure"
+                ],
+                highlights: ["Traditional tea ceremony", "Bullet train experience", "Temple and shrine visits", "Traditional ryokan stay", "Cultural workshops"]
+            },
+            {
+                id: 6,
+                title: "Costa Rica Eco Adventure",
+                destination: "Costa Rica",
+                duration: 6,
+                price: 132500,
+                image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop",
+                rating: 4.5,
+                reviews: 98,
+                description: "Sustainable travel experience in Costa Rica with wildlife spotting, rainforest tours, and eco-lodges.",
+                features: ["Eco-Lodge Stay", "Wildlife Tours", "Rainforest Hiking", "Sustainable Tourism", "Local Community Visits"],
+                category: "adventure",
+                inclusions: {
+                    accommodation: "5 nights in eco-lodges and sustainable hotels",
+                    meals: "All meals included (organic, locally sourced)",
+                    transfers: "Airport transfers and domestic transport",
+                    activities: "Wildlife tours, rainforest hiking, canopy tours, beach activities",
+                    transport: "Private transport, domestic flights, boat transfers",
+                    guide: "Professional naturalist guide and local experts",
+                    extras: "Binoculars, hiking gear, sustainable tourism education"
+                },
+                itinerary: [
+                    "Day 1: Arrival in San José, city tour, sustainable tourism briefing",
+                    "Day 2: Travel to Monteverde, cloud forest reserve, canopy tour",
+                    "Day 3: Wildlife spotting tour, coffee plantation visit, local community interaction",
+                    "Day 4: Travel to Manuel Antonio, national park tour, beach time",
+                    "Day 5: Rainforest hiking, wildlife photography, sustainable practices workshop",
+                    "Day 6: Beach activities, departure transfer"
+                ],
+                highlights: ["Wildlife spotting in natural habitats", "Canopy tour adventure", "Sustainable tourism practices", "Local community interactions", "Rainforest conservation education"]
+            }
+        ];
+
+        // Load packages on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPackages();
+        });
+
+        function loadPackages() {
+            const grid = document.getElementById('packages-grid');
+            grid.innerHTML = packages.map(pkg => `
+                <div class="card group hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative overflow-hidden">
+                        <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-4 right-4 bg-white px-2 py-1 rounded-full text-sm font-medium text-blue-600">
+                            ${pkg.category}
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                ${pkg.title}
+                            </h3>
+                            <div class="flex items-center text-yellow-500">
+                                <span class="text-sm font-medium">⭐ ${pkg.rating}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <span class="text-sm">📍 ${pkg.destination}</span>
+                        </div>
+                        
+                        <p class="text-gray-600 text-sm mb-4">
+                            ${pkg.description}
+                        </p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center text-gray-600">
+                                <span class="text-sm">⏰ ${pkg.duration} days</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <span class="text-sm">👥 ${pkg.reviews} reviews</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-blue-600">₹${pkg.price}</span>
+                                <span class="text-gray-600 text-sm">/person</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="viewPackageDetails(${pkg.id})" class="btn-outline text-sm">
+                                    View Details
+                                </button>
+                                <button onclick="bookPackage(${pkg.id})" class="btn-primary flex items-center">
+                                    Book Now →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function hideLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function hideRegister() {
+            document.getElementById('registerModal').classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            
+            // Simple validation
+            if (email && password) {
+                currentUser = { email: email, name: email.split('@')[0] };
+                isLoggedIn = true;
+                updateNavigation();
+                alert('Login successful! Welcome to TravelBooking!');
+                hideLogin();
+                // Clear form
+                event.target.reset();
+            } else {
+                alert('Please fill in all fields!');
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            
+            // Simple validation
+            if (name && email && password) {
+                currentUser = { email: email, name: name };
+                isLoggedIn = true;
+                updateNavigation();
+                alert('Registration successful! Welcome to TravelBooking!');
+                hideRegister();
+                // Clear form
+                event.target.reset();
+            } else {
+                alert('Please fill in all fields!');
+            }
+        }
+
+        function updateNavigation() {
+            const navButtons = document.getElementById('nav-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const userName = document.getElementById('user-name');
+            
+            if (isLoggedIn) {
+                navButtons.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                userName.textContent = `Welcome, ${currentUser.name}!`;
+            } else {
+                navButtons.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            isLoggedIn = false;
+            updateNavigation();
+            alert('You have been logged out successfully!');
+        }
+
+        function bookPackage(packageId) {
+            if (!isLoggedIn) {
+                alert('Please login or register to book packages!');
+                showLogin();
+                return;
+            }
+            
+            const pkg = packages.find(p => p.id === packageId);
+            if (pkg) {
+                showBooking(pkg);
+            }
+        }
+
+        function showBooking(pkg) {
+            // Load package info
+            document.getElementById('booking-package-info').innerHTML = `
+                <div class="flex items-center space-x-4">
+                    <img src="${pkg.image}" alt="${pkg.title}" class="w-20 h-20 object-cover rounded-lg">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900">${pkg.title}</h3>
+                        <p class="text-gray-600">${pkg.destination} • ${pkg.duration} days</p>
+                        <p class="text-lg font-bold text-blue-600">₹${pkg.price} per person</p>
+                    </div>
+                </div>
+            `;
+            
+            // Set total amount
+            document.getElementById('booking-total').textContent = `₹${pkg.price}`;
+            
+            // Show modal
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function hideBooking() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        let selectedPackageId = null;
+
+        function viewPackageDetails(packageId) {
+            const pkg = packages.find(p => p.id === packageId);
+            if (pkg) {
+                selectedPackageId = packageId;
+                document.getElementById('package-details-content').innerHTML = `
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-3xl font-bold text-gray-900">${pkg.title}</h2>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="text-lg font-medium">⭐ ${pkg.rating}</span>
+                                    <span class="text-gray-600 ml-2">(${pkg.reviews} reviews)</span>
+                                </div>
+                                <span class="text-2xl font-bold text-blue-600">₹${pkg.price}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-600 mb-6">
+                            <span class="text-lg">📍 ${pkg.destination} • ⏰ ${pkg.duration} days</span>
+                        </div>
+                        
+                        <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                        
+                        <p class="text-lg text-gray-700 mb-6">${pkg.description}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">What's Included</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Accommodation:</strong> ${pkg.inclusions.accommodation}</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Meals:</strong> ${pkg.inclusions.meals}</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Transfers:</strong> ${pkg.inclusions.transfers}</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Activities:</strong> ${pkg.inclusions.activities}</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Transport:</strong> ${pkg.inclusions.transport}</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Guide:</strong> ${pkg.inclusions.guide}</span>
+                                </div>
+                                ${pkg.inclusions.extras ? `
+                                <div class="flex items-start">
+                                    <span class="text-green-500 mr-2">✓</span>
+                                    <span class="text-gray-700"><strong>Extras:</strong> ${pkg.inclusions.extras}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">Daily Itinerary</h3>
+                            <div class="space-y-3">
+                                ${pkg.itinerary.map(day => `
+                                    <div class="flex items-start">
+                                        <span class="text-blue-500 mr-2">📅</span>
+                                        <span class="text-gray-700">${day}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Package Highlights</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${pkg.highlights.map(highlight => `
+                                <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                    <span class="text-blue-500 mr-2">⭐</span>
+                                    <span class="text-gray-700">${highlight}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('packageDetailsModal').classList.remove('hidden');
+            }
+        }
+
+        function hidePackageDetails() {
+            document.getElementById('packageDetailsModal').classList.add('hidden');
+        }
+
+        function bookFromDetails() {
+            hidePackageDetails();
+            if (selectedPackageId) {
+                bookPackage(selectedPackageId);
+            }
+        }
+
+        function searchPackages() {
+            const destination = document.getElementById('searchDestination').value;
+            const duration = document.getElementById('searchDuration').value;
+            const category = document.getElementById('searchCategory').value;
+            
+            let filteredPackages = packages;
+            
+            if (destination) {
+                filteredPackages = filteredPackages.filter(pkg => {
+                    const dest = pkg.destination.toLowerCase();
+                    return dest.includes(destination.toLowerCase()) || 
+                           (destination === 'bali' && dest.includes('bali')) ||
+                           (destination === 'europe' && dest.includes('europe')) ||
+                           (destination === 'thailand' && dest.includes('thailand')) ||
+                           (destination === 'maldives' && dest.includes('maldives')) ||
+                           (destination === 'japan' && dest.includes('japan')) ||
+                           (destination === 'costa-rica' && dest.includes('costa'));
+                });
+            }
+            
+            if (duration) {
+                filteredPackages = filteredPackages.filter(pkg => pkg.duration == duration);
+            }
+            
+            if (category) {
+                filteredPackages = filteredPackages.filter(pkg => pkg.category === category);
+            }
+            
+            // Update the packages grid
+            const grid = document.getElementById('packages-grid');
+            if (filteredPackages.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="text-gray-500 text-lg mb-4">No packages found matching your criteria.</div>
+                        <button onclick="loadPackages()" class="btn-primary">Show All Packages</button>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filteredPackages.map(pkg => `
+                    <div class="card group hover:shadow-xl transition-shadow duration-300">
+                        <div class="relative overflow-hidden">
+                            <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute top-4 right-4 bg-white px-2 py-1 rounded-full text-sm font-medium text-blue-600">
+                                ${pkg.category}
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                    ${pkg.title}
+                                </h3>
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="text-sm font-medium">⭐ ${pkg.rating}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <span class="text-sm">📍 ${pkg.destination}</span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-sm mb-4">
+                                ${pkg.description}
+                            </p>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center text-gray-600">
+                                    <span class="text-sm">⏰ ${pkg.duration} days</span>
+                                </div>
+                                <div class="flex items-center text-gray-600">
+                                    <span class="text-sm">👥 ${pkg.reviews} reviews</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-2xl font-bold text-blue-600">₹${pkg.price}</span>
+                                    <span class="text-gray-600 text-sm">/person</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="viewPackageDetails(${pkg.id})" class="btn-outline text-sm">
+                                        View Details
+                                    </button>
+                                    <button onclick="bookPackage(${pkg.id})" class="btn-primary flex items-center">
+                                        Book Now →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Scroll to packages section
+            document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            event.target.reset();
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const bookingData = {
+                firstName: formData.get('firstName') || event.target.querySelector('input[placeholder="Enter first name"]').value,
+                lastName: formData.get('lastName') || event.target.querySelector('input[placeholder="Enter last name"]').value,
+                email: formData.get('email') || event.target.querySelector('input[placeholder="Enter email address"]').value,
+                phone: formData.get('phone') || event.target.querySelector('input[placeholder="Enter phone number"]').value,
+                travelDate: formData.get('travelDate') || event.target.querySelector('input[type="date"]').value,
+                travelers: formData.get('travelers') || event.target.querySelector('select').value,
+                requirements: formData.get('requirements') || event.target.querySelector('textarea').value,
+                payment: formData.get('payment') || event.target.querySelector('input[name="payment"]:checked').value
+            };
+            
+            // Calculate total
+            const basePrice = parseInt(document.getElementById('booking-total').textContent.replace('₹', ''));
+            const numTravelers = parseInt(bookingData.travelers) || 1;
+            const totalAmount = basePrice * numTravelers;
+            
+            // Show confirmation
+            alert(`Booking Confirmed!\n\nPackage: ${document.querySelector('#booking-package-info h3').textContent}\nTravelers: ${numTravelers}\nTravel Date: ${bookingData.travelDate}\nTotal Amount: ₹${totalAmount}\n\nYou will receive a confirmation email at ${bookingData.email}`);
+            
+            hideBooking();
+            event.target.reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLogin();
+            }
+        });
+
+        document.getElementById('registerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideRegister();
+            }
+        });
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideBooking();
+            }
+        });
+
+        document.getElementById('packageDetailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hidePackageDetails();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
